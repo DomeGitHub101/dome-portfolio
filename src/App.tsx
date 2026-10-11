@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { GlyphMatrix, LiquidGlassBorder } from "@/components/ui/glyph-matrix"
 import {
@@ -13,6 +13,8 @@ import {
   Braces,
   Terminal,
   GraduationCap,
+  ArrowUp,
+  MapPin,
 } from "lucide-react"
 import ContributionSkyline, { type PaletteName } from "@/components/ui/contribution-skyline"
 import contributions from "./data/github-contributions.json"
@@ -130,32 +132,60 @@ export default function App() {
   const { resolvedTheme, setTheme } = useTheme()
   const dark = resolvedTheme !== "light"
   const toggleTheme = () => setTheme(dark ? "light" : "dark")
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+  useEffect(() => {
+    const root = document.documentElement
+    const items = document.querySelectorAll(".reveal")
+    if (!("IntersectionObserver" in window)) return
+    root.classList.add("reveal-ready")
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible")
+            io.unobserve(e.target)
+          }
+        }),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    )
+    items.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
   return (
     <>
-      <nav className="nav">
-        <a className="wordmark" href="#" aria-label="Dome home">
-          dome<span>.</span>
-        </a>
-        <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#activity">Activity</a>
-        </div>
-        <div className="nav-right">
-          <button
-            className="theme-button"
-            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-            onClick={toggleTheme}
-          >
-            {dark ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-          <a href={github} target="_blank" rel="noreferrer">
-            GitHub <ArrowUpRight size={16} />
+      <div className={"nav-shell" + (scrolled ? " scrolled" : "")}>
+        <nav className="nav">
+          <a className="wordmark" href="#" aria-label="Dome home">
+            dome<span>.</span>
           </a>
-        </div>
-      </nav>
+          <div className="nav-links">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#activity">Activity</a>
+          </div>
+          <div className="nav-right">
+            <button
+              className="theme-button"
+              aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+              onClick={toggleTheme}
+            >
+              {dark ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+            <a href={github} target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </nav>
+      </div>
       <main>
         <section className="hero">
+          <div className="hero-backdrop" aria-hidden="true" />
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="status-dot" /> COMPUTER ENGINEERING / KMITL
@@ -176,6 +206,22 @@ export default function App() {
                 <Github size={18} /> GitHub <ArrowUpRight size={15} />
               </a>
             </div>
+            <dl className="hero-meta">
+              <div>
+                <dt>Contributions</dt>
+                <dd>{contributions.total}</dd>
+              </div>
+              <div>
+                <dt>Featured projects</dt>
+                <dd>{String(projects.length).padStart(2, "0")}</dd>
+              </div>
+              <div>
+                <dt>Based in</dt>
+                <dd>
+                  <MapPin size={14} /> Bangkok
+                </dd>
+              </div>
+            </dl>
           </div>
           <div className="hero-portrait">
             <div className="portrait-matrix" aria-hidden="true">
@@ -211,7 +257,7 @@ export default function App() {
             <span className="portrait-caption">COMPUTER ENGINEERING / KMITL</span>
           </div>
         </section>
-        <div className="skills-strip">
+        <div className="skills-strip reveal">
           <span>TECH STACK</span>
           <div>
             {["Python", "SQL", "C#", "JavaScript", "HTML / CSS", "Git"].map((t) => (
@@ -228,7 +274,7 @@ export default function App() {
             ))}
           </div>
         </div>
-        <section id="work" className="work-section">
+        <section id="work" className="work-section reveal">
           <div className="section-heading">
             <div>
               <span className="eyebrow">01 / SELECTED WORK</span>
@@ -254,7 +300,7 @@ export default function App() {
                 onClick={() => setFilter(f)}
               >
                 {f}
-                {f === "All projects" && <span>03</span>}
+                {f === "All projects" && <span>{String(projects.length).padStart(2, "0")}</span>}
               </button>
             ))}
           </div>
@@ -269,7 +315,7 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <LiquidGlassBorder color={dark ? "#d2f4c4" : "#578466"} />
+                  <LiquidGlassBorder />
                   <ProjectArt kind={p.kind} />
                   <div className="project-content">
                     <div className="project-category">
@@ -291,7 +337,7 @@ export default function App() {
               ))}
           </div>
         </section>
-        <section id="activity" className="activity-section">
+        <section id="activity" className="activity-section reveal">
           <div className="section-heading">
             <div>
               <span className="eyebrow">02 / ACTIVITY</span>
@@ -304,6 +350,7 @@ export default function App() {
             </a>
           </div>
           <div className="activity-card">
+            <LiquidGlassBorder />
             <div className="activity-topline">
               <div>
                 <span className="status-dot" /> Contribution skyline{" "}
@@ -341,7 +388,7 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section id="about" className="about-section">
+        <section id="about" className="about-section reveal">
           <div>
             <span className="eyebrow">03 / ABOUT</span>
             <h2>
@@ -366,12 +413,38 @@ export default function App() {
             </div>
           </div>
         </section>
+        <section className="contact-section reveal">
+          <LiquidGlassBorder />
+          <div>
+            <span className="eyebrow">04 / CONTACT</span>
+            <h2>
+              Let’s build something with data<span>.</span>
+            </h2>
+            <p>Open to collaborating on data pipelines, backend services, and AI projects.</p>
+          </div>
+          <a className="primary-button" href={github} target="_blank" rel="noreferrer">
+            <Github size={17} /> Connect on GitHub <ArrowUpRight size={16} />
+          </a>
+        </section>
       </main>
       <footer className="site-footer">
-        <span>© {new Date().getFullYear()} Dome</span>
-        <a href={github} target="_blank" rel="noreferrer">
-          GitHub <ArrowUpRight size={14} />
-        </a>
+        <div className="footer-brand">
+          <a className="wordmark" href="#" aria-label="Dome home">
+            dome<span>.</span>
+          </a>
+          <span>© {new Date().getFullYear()} Dome · Built with React & Vite</span>
+        </div>
+        <div className="footer-links">
+          <a href="#work">Work</a>
+          <a href="#activity">Activity</a>
+          <a href="#about">About</a>
+          <a href={github} target="_blank" rel="noreferrer">
+            GitHub <ArrowUpRight size={14} />
+          </a>
+          <a className="back-to-top" href="#" aria-label="Back to top">
+            <ArrowUp size={15} />
+          </a>
+        </div>
       </footer>
     </>
   )
