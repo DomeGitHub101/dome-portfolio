@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f1a2e" />
+      <stop offset="100%" stop-color="#070b13" />
+    </linearGradient>
+    <linearGradient id="rim" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.55" />
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0.38" />
+    </linearGradient>
+    <linearGradient id="dot" x1="42" y1="38" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="65%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="url(#rim)" stroke-width="2" />
+  <path
+    d="M35.5 16v32h-5.4v-3.5c-1.7 2.4-4.5 4-8 4-6.3 0-10.9-5-10.9-12.1s4.6-12.1 10.9-12.1c3.5 0 6.3 1.5 8 3.9V16h5.4Zm-5.4 20.4c0-4.4-2.7-7.4-6.6-7.4s-6.6 3-6.6 7.4 2.7 7.4 6.6 7.4 6.6-3 6.6-7.4Z"
+    fill="#f1f5fb"
+  />
+  <circle cx="46" cy="43.5" r="4.6" fill="url(#dot)" />
+</svg>
