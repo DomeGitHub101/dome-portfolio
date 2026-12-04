@@ -1,5 +1,7 @@
 # Dome Portfolio
 
+Live site: [dome-portfolio-iota.vercel.app](https://dome-portfolio-iota.vercel.app/)
+
 A personal portfolio for [DomeGitHub101](https://github.com/DomeGitHub101), featuring an **Obsidian Glacial Prism** dark theme (paired with **Alpine Crystal** light mode), gravitational-repulsion kinetic typography, clean typographic engineering project cards with inline architecture flows, selective optical Liquid Glass chrome, an interactive ELT Pipeline Lab, a vertical Projects Timeline (`2024 – 2027`), a `⌘K` Command Palette, and a 3D GitHub contribution skyline.
 
 ![Dome Portfolio hero preview (Obsidian Glacial Prism dark theme)](./docs/screenshots/hero-dark.png)
